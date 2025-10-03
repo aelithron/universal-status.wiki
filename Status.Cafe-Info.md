@@ -1,0 +1,2 @@
+# Why does it need my credentials?
+Status.Cafe has no OAuth API, or anything similar. Originally, I was planning to only grab the user's session cookie, however it is stored as HTTP-Only and thus is not possible. Therefore, I had to collect user credentials one time, and grab their token server-side. The code for doing this is fully transparent, and your username and password are not saved. The code only saves your `status` and `_gorilla_csrf` cookies, which are required to authenticate status changes.
